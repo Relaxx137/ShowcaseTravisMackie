@@ -87,7 +87,9 @@ export function Pipeline() {
               { icon: "🥁", name: "Beat Gen", model: "Lyria Pro" },
               { icon: "🎛️", name: "Mix Eng", model: "Gemini Flash" },
             ].map((n) => (
-              <MobilePipelineRow key={n.name} icon={n.icon} name={n.name} model={n.model} title="" />
+              <div key={n.name}>
+                <MobilePipelineRow icon={n.icon} name={n.name} model={n.model} title="" />
+              </div>
             ))}
           </div>
         </div>

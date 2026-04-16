@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { RotateCcw } from "lucide-react";
 
@@ -34,7 +34,7 @@ export function Terminal() {
   const isInView = useInView(containerRef, { once: true, amount: 0.3 });
   const abortRef = useRef(false);
 
-  const startTyping = async () => {
+  const startTyping = useCallback(async () => {
     setVisibleLines([]);
     setDone(false);
     setIsTyping(true);
@@ -52,11 +52,11 @@ export function Terminal() {
     }
     setIsTyping(false);
     setDone(true);
-  };
+  }, []);
 
   useEffect(() => {
     if (isInView && !isTyping && !done) startTyping();
-  }, [isInView]);
+  }, [isInView, isTyping, done, startTyping]);
 
   const replay = () => {
     abortRef.current = true;

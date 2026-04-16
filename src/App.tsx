@@ -8,6 +8,7 @@ import { Terminal } from "./components/Terminal";
 import { Skills } from "./components/Skills";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
+import { ChatbotOrb } from "./components/ChatbotOrb";
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <ChatbotOrb />
     </div>
   );
 }

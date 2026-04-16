@@ -156,7 +156,7 @@ function VideoDemo() {
   const togglePlay = () => {
     if (videoRef.current) {
       if (isPlaying) videoRef.current.pause();
-      else videoRef.current.play();
+      else videoRef.current.play().catch(() => {});
       setIsPlaying(!isPlaying);
     }
   };
@@ -168,6 +168,9 @@ function VideoDemo() {
         src="/remix-demo.mp4"
         className="w-full h-full object-cover"
         onEnded={() => setIsPlaying(false)}
+        playsInline
+        muted
+        preload="metadata"
       />
       
       <div className={`absolute inset-0 flex items-center justify-center transition-opacity bg-black/30 backdrop-blur-[2px] ${isPlaying ? "opacity-0 group-hover/video:opacity-100" : "opacity-100"}`}>
